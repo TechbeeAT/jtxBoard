@@ -22,9 +22,9 @@
     <string name="location_permission_denied">"Brak dostępu do lokalizacji"</string>
     <string name="permissions">"Uprawnienia"</string>
     <string name="current_location">"Bieżące położenie"</string>
-    <string name="toolbar_text_add_journal">"Dodaj wpis w dzienniku"</string>
-    <string name="toolbar_text_add_note">"Dodaj notatkę"</string>
-    <string name="toolbar_text_add_task">"Dodaj zadanie"</string>
+    <string name="toolbar_text_add_journal">"Dodawanie wpisów w dzienniku"</string>
+    <string name="toolbar_text_add_note">"Dodawanie notatek"</string>
+    <string name="toolbar_text_add_task">"Dodawanie zadań"</string>
     <string name="toast_sync_requested">"Zażądano synchronizacji"</string>
     <string name="default_local_collection_name">"Lokalne"</string>
     <string name="default_local_account_name">"Lokalne"</string>
@@ -225,7 +225,7 @@
     <!-- Fuzzy -->
     <string name="collections_notes_num">"Notatki: %1$s"</string>
     <string name="collections_tasks_num">"Zadania: %1$s"</string>
-    <string name="collections_info">"Zbiory są zbiorami wpisów takich jak foldery z plikami. Możesz tworzyć nowe lokalne zbiory za pomocą menu lub zsynchronizować nowe zbiory zdalne, jeśli masz zainstalowaną aplikację synchronizacji (np. DAVx5)."</string>
+    <string name="collections_info">"Zbiory są zbiorami wpisów takich jak foldery z plikami. Możesz tworzyć nowe lokalne zbiory za pomocą menu lub zsynchronizować nowe zbiory zdalne, jeśli masz zainstalowaną aplikację do synchronizowania (np. DAVx5)."</string>
     <string name="collections_collection_menu">"Menu zbioru"</string>
     <string name="collections_dialog_add_local_collection_title">"Dodaj lokalny zbiór"</string>
     <string name="collections_dialog_edit_local_collection_title">"Edytuj lokalny zbiór"</string>
@@ -262,7 +262,7 @@
     <string name="recur_every_other_day">"Co drugi dzień"</string>
     <string name="recur_every_x_day">"Co %1$s dzień"</string>
     <string name="recur_last_weekday">"Ostatni"</string>
-    <string name="recur_no_recurrence">"Brak powtarzania"</string>
+    <string name="recur_no_recurrence">"Bez powtarzania"</string>
     <string name="recur_ends_never">"Nigdy się nie kończy"</string>
     <string name="recur_ends_on">"Kończy się dnia"</string>
     <string name="recur_ends_after">"Kończy się po"</string>
@@ -302,7 +302,7 @@
     <string name="recurrence_additions">"Dodatki"</string>
     <string name="summary">"Tytuł"</string>
     <string name="description">"Opis"</string>
-    <string name="search">"Poszukaj"</string>
+    <string name="search">"Szukanie"</string>
     <string name="search_journals">Poszukaj wpisu w dzienniku</string>
     <string name="search_notes">Poszukaj notatki</string>
     <string name="search_todos">Poszukaj zadania</string>
@@ -518,7 +518,7 @@ Dziękujemy!"</string>
     <string name="menu_list_viewmode_kanban">"Widok Kanban"</string>
     <string name="menu_list_viewmode_week">"Widok tygodnia"</string>
     <string name="settings_tasks">"Ustawienia zadań"</string>
-    <string name="settings_alarms">"Ustawienia alarmu"</string>
+    <string name="settings_alarms">"Ustawienia alarmów"</string>
     <string name="settings_tasks_status_progress">"Ustawienia zadań (stan/postęp)"</string>
     <string name="settings_sync">"Ustawienia synchronizacji"</string>
     <string name="settings_default_start_date">"Ustaw domyślną datę rozpoczęcia zadania"</string>
@@ -535,13 +535,13 @@ Dziękujemy!"</string>
     <string name="settings_default_date_one_week">"Jeden tydzień później"</string>
     <string name="settings_default_date_two_weeks">"Dwa tygodnie później"</string>
     <string name="settings_default_date_four_weeks">"Cztery tygodnie później"</string>
-    <string name="settings_progress_step_1">"Zwiększ o 1 (100 kroków)"</string>
-    <string name="settings_progress_step_2">"Zwiększ o 2 (50 kroków)"</string>
-    <string name="settings_progress_step_5">"Zwiększ o 5 (20 kroków)"</string>
-    <string name="settings_progress_step_10">"Zwiększ o 10 (10 kroków)"</string>
-    <string name="settings_progress_step_20">"Zwiększ o 20 (5 kroków)"</string>
-    <string name="settings_progress_step_25">"Zwiększ o 25 (4 kroków)"</string>
-    <string name="settings_progress_step_50">"Zwiększ o 50 (2 kroki)"</string>
+    <string name="settings_progress_step_1">"Krok co 1 (100 kroków)"</string>
+    <string name="settings_progress_step_2">"Krok co 2 (50 kroków)"</string>
+    <string name="settings_progress_step_5">"Krok co 5 (20 kroków)"</string>
+    <string name="settings_progress_step_10">"Krok co 10 (10 kroków)"</string>
+    <string name="settings_progress_step_20">"Krok co 20 (5 kroków)"</string>
+    <string name="settings_progress_step_25">"Krok co 25 (4 kroków)"</string>
+    <string name="settings_progress_step_50">"Krok co 50 (2 kroki)"</string>
     <string name="settings_progress_step">"Ustaw krok dla suwaka postępu"</string>
     <string name="settings_disable_alarms_for_readonly">"Wyłącz alarmy dla zbiorów tylko do odczytu"</string>
     <string name="settings_link_progress_to_subtasks">"Podepnij postęp do podzadań"</string>
