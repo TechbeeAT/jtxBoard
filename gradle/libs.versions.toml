@@ -30,7 +30,7 @@ kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 kotlinxSerializationJson = "1.13.0"
 # see https://github.com/google/ksp/releases for version numbers
-ksp = "2.3.14"
+ksp = "2.3.15"
 libphonenumber = "9.0.45"
 mapsCompose = "9.0.1"
 mikepenz-aboutLibraries = "15.3.0"
