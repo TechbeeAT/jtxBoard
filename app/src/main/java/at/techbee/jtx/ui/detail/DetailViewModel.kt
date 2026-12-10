@@ -470,7 +470,8 @@ class DetailViewModel(application: Application) : AndroidViewModel(application) 
             )
 
             if(
-                (settingsStateHolder.settingAutoAlarm.value == DropdownSettingOption.AUTO_ALARM_ALWAYS_ON_DUE && (mutableICalObject?.due?:0L) > System.currentTimeMillis())
+                it.isDoneOrCancelled()
+                || (settingsStateHolder.settingAutoAlarm.value == DropdownSettingOption.AUTO_ALARM_ALWAYS_ON_DUE && (mutableICalObject?.due?:0L) > System.currentTimeMillis())
                 || (settingsStateHolder.settingAutoAlarm.value == DropdownSettingOption.AUTO_ALARM_ON_DUE && (mutableICalObject?.due?:0L) > System.currentTimeMillis())
                 || (settingsStateHolder.settingAutoAlarm.value == DropdownSettingOption.AUTO_ALARM_ON_START && (mutableICalObject?.dtstart?:0L) > System.currentTimeMillis())
                 || mutableAlarms.any { alarm -> (alarm.triggerTime?:0L) > System.currentTimeMillis() }
@@ -482,8 +483,7 @@ class DetailViewModel(application: Application) : AndroidViewModel(application) 
             val triggerInPastButNotDone =
                 mutableAlarms.any { alarm -> (alarm.triggerTime?:Long.MAX_VALUE) <= System.currentTimeMillis() }
                         && mutableAlarms.none  { alarm -> (alarm.triggerTime?:Long.MIN_VALUE) > System.currentTimeMillis() }
-                        && it.percent != 100
-                        && it.status != Status.COMPLETED.status
+                        && !it.isDoneOrCancelled()
 
             if(!immediateAlarmTriggeredOnce && (triggerImmediateAlarm || triggerInPastButNotDone)) {
                 NotificationPublisher.triggerImmediateAlarm(it, _application)

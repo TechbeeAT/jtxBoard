@@ -943,6 +943,13 @@ data class ICalObject(
 
 
     /**
+     * @return true if the entry is in a terminal state (completed or cancelled) and should not trigger any alarms/notifications
+     */
+    fun isDoneOrCancelled() = percent == 100
+            || status == Status.COMPLETED.status
+            || status == Status.CANCELLED.status
+
+    /**
      * Sets the dirty flag, updates sequence and lastModified value, makes recurring entry an exception
      */
     fun makeDirty() {
