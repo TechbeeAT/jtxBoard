@@ -125,6 +125,7 @@ import com.mikepenz.markdown.model.rememberMarkdownState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.intellij.markdown.MarkdownElementTypes
 import org.intellij.markdown.MarkdownTokenTypes
 import org.intellij.markdown.ast.getTextInNode
 import org.intellij.markdown.flavours.gfm.GFMElementTypes
@@ -299,6 +300,18 @@ fun obsidianAnnotatorSettings(): AnnotatorSettings {
                     } else {
                         buildMarkdownAnnotatedString(content, inner, settings)
                     }
+                    pop()
+                    true
+                }
+
+                // the library passes the content of code spans through the annotator, so <br> in
+                // `<br>` would become a line break, the text is added as it is instead
+                MarkdownElementTypes.CODE_SPAN -> {
+                    val inner = child.children.drop(1).dropLast(1)
+                    pushStyle(code)
+                    append(' ')
+                    if (inner.isNotEmpty()) append(content.substring(inner.first().startOffset, inner.last().endOffset))
+                    append(' ')
                     pop()
                     true
                 }
