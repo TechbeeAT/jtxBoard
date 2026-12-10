@@ -123,7 +123,7 @@ fun ProgressElement(
                 sliderPosition = if (it) 100f else 0f     // update comes from state change!
                 onProgressChanged(iCalObjectId, if (it) 100 else 0)
             },
-            enabled = !isReadOnly
+            enabled = !isReadOnly && status != Status.CANCELLED.status    // cancelled is a terminal status, the checkbox must not switch it to completed
         )
     }
 }

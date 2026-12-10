@@ -174,7 +174,7 @@ fun ListCardCompact(
                 if (iCalObject.module == Module.TODO.name) {
                     Checkbox(
                         checked = iCalObject.percent == 100 || iCalObject.status == Status.COMPLETED.status,
-                        enabled = !iCalObject.isReadOnly && !progressUpdateDisabled,
+                        enabled = !iCalObject.isReadOnly && !progressUpdateDisabled && iCalObject.status != Status.CANCELLED.status,
                         onCheckedChange = {
                             onProgressChanged(
                                 iCalObject.id,
