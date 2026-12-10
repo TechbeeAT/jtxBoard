@@ -1,23 +1,8 @@
 package at.techbee.jtx.ui.reusable.components
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckBox
-import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.unit.dp
 import java.text.Collator
 import java.util.Locale
 
@@ -33,6 +18,7 @@ import java.util.Locale
  * @param modifier Modifier for the component
  * @param source The entry the content belongs to, needed to resolve [[wikilinks]] and embeds
  * @param onOpenEntry Called when a wikilink to an existing entry is clicked
+ * @param onOpenTag Called when a #tag is clicked
  */
 @Composable
 fun InteractiveMarkdown(
@@ -40,47 +26,17 @@ fun InteractiveMarkdown(
     onContentChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     source: ObsidianSource = ObsidianSource(),
-    onOpenEntry: (Long) -> Unit = { }
-) = WikiLinkHandler(source, onOpenEntry) {
-    val locale = LocalConfiguration.current.locales[0]
-    val segments = remember(content, locale) {
-        moveCheckedCheckboxesToBottom(parseMarkdownSegments(content), locale)
-    }
-
-    val checkboxStates = remember(segments) {
-        segments.mapNotNull { segment ->
-            (segment as? MarkdownSegment.CheckboxItem)?.let { mutableStateOf(it.isChecked) }
-        }.toMutableList()
-    }
-
-    Column(modifier = modifier.fillMaxWidth()) {
-        var checkboxIndex = 0
-
-        segments.forEach { segment ->
-            when (segment) {
-                is MarkdownSegment.MarkdownText -> {
-                    if (segment.content.isNotBlank()) {
-                        ObsidianMarkdown(
-                            markdown = segment.content,
-                            source = source
-                        )
-                    }
-                }
-
-                is MarkdownSegment.CheckboxItem -> {
-                    val currentCheckboxIndex = checkboxIndex++
-                    InteractiveCheckboxItem(
-                        isChecked = checkboxStates[currentCheckboxIndex].value,
-                        text = segment.text,
-                        onCheckedChange = { newState ->
-                            checkboxStates[currentCheckboxIndex].value = newState
-                            onContentChange(updateCheckboxState(content, segment.lineIndex, newState))
-                        }
-                    )
-                }
-            }
-        }
-    }
+    onOpenEntry: (Long) -> Unit = { },
+    onOpenTag: ((String) -> Unit)? = null
+) = WikiLinkHandler(source, onOpenEntry, onOpenTag) {
+    // Properties, comments and block identifiers are hidden, but the line numbers stay the same
+    val lines = remember(content) { resolveFootnotes(obsidianSourceLines(content)) }
+    ObsidianMarkdown(
+        lines = lines,
+        source = source,
+        modifier = modifier,
+        onToggleTask = { task -> onContentChange(toggleTaskStatus(content, task.index, done = task.status == ' ')) }
+    )
 }
 
 internal val checkboxLineRegex = Regex("""^(\s*)([-*+])\s*\[([ xX])]\s*(.*?)\r?$""")
@@ -180,47 +136,4 @@ fun updateCheckboxState(
     originalContent: String,
     lineIndex: Int,
     newState: Boolean
-): String {
-    val lines = originalContent.lines().toMutableList()
-    if (lineIndex !in lines.indices) return originalContent
-
-    val match = checkboxLineRegex.matchEntire(lines[lineIndex]) ?: return originalContent
-    val indentation = match.groupValues[1]
-    val marker = match.groupValues[2]
-    val textContent = match.groupValues[4]
-    lines[lineIndex] = "$indentation$marker [${if (newState) "x" else " "}] $textContent"
-
-    return lines.joinToString("\n")
-}
-
-/**
- * Custom composable for rendering interactive checkboxes
- */
-@Composable
-fun InteractiveCheckboxItem(
-    isChecked: Boolean,
-    text: String,
-    onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
-            .clickable { onCheckedChange(!isChecked) }
-            .padding(vertical = 4.dp, horizontal = 8.dp)
-            .fillMaxWidth()
-    ) {
-        Icon(
-            imageVector = if (isChecked) Icons.Filled.CheckBox else Icons.Filled.CheckBoxOutlineBlank,
-            contentDescription = if (isChecked) "Checked" else "Unchecked",
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(end = 8.dp)
-        )
-        Text(
-            text = obsidianInlineText(text),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        )
-    }
-}
+): String = toggleTaskStatus(originalContent, lineIndex, newState)

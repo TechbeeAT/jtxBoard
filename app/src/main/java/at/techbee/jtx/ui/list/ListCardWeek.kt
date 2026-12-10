@@ -36,6 +36,7 @@ import at.techbee.jtx.database.views.ICal4List
 import at.techbee.jtx.ui.reusable.components.filterCheckedCheckboxes
 import at.techbee.jtx.ui.theme.jtxCardBorderStrokeWidth
 import kotlin.time.Duration.Companion.days
+import at.techbee.jtx.ui.reusable.components.obsidianPlainPreview
 
 
 @Composable
@@ -65,7 +66,7 @@ fun ListCardWeek(
                 "✔"
             else if (isDueDate) "❗"
             else ""
-            val content = if(iCalObject.summary?.isNotBlank() == true) iCalObject.summary!!.trim() else iCalObject.description ?: ""
+            val content = if(iCalObject.summary?.isNotBlank() == true) iCalObject.summary!!.trim() else obsidianPlainPreview(iCalObject.description ?: "")
             text += if (hideDoneCheckboxes) filterCheckedCheckboxes(content) else content
 
             Text(

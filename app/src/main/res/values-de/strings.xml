@@ -711,4 +711,6 @@ Danke!"</string>
     <string name="wikilink_not_found">Kein Eintrag mit dem Titel \"%1$s\" gefunden</string>
     <string name="embed_note_not_found">Eingebettete Notiz \"%1$s\" nicht gefunden</string>
     <string name="embed_attachment_not_found">Anhang \"%1$s\" nicht gefunden</string>
+    <string name="link_cannot_be_opened">Keine App gefunden, die \"%1$s\" öffnen kann</string>
+    <string name="navigation_drawer_markdown_reference">Markdown-Referenz</string>
 </resources>

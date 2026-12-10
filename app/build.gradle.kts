@@ -232,6 +232,8 @@ dependencies {
     implementation(libs.mikepenz.multiplatform.markdown.renderer.m3)
     implementation(libs.mikepenz.multiplatform.markdown.renderer.coil3)
     implementation(libs.mikepenz.multiplatform.markdown.renderer.code)
+    implementation(libs.hrm.latex.renderer)
+    implementation(libs.hrm.latex.fonts.katex)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.colorpicker.compose)  // Compose Color Picker
     implementation(libs.osmdroid.android) //OpenStreetMap

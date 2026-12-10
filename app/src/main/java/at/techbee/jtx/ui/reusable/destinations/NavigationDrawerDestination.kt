@@ -61,6 +61,11 @@ enum class NavigationDrawerDestination (
         iconRes = R.drawable.ic_settings,
         navigationAction = { navHost, _ -> navHost.navigate(SETTINGS.name)}
     ),
+    MARKDOWN_REFERENCE(
+        titleResource = R.string.navigation_drawer_markdown_reference,
+        iconRes = R.drawable.ic_markdown,
+        navigationAction = { navHost, _ -> navHost.navigate(MARKDOWN_REFERENCE.name)}
+    ),
     /*
     TWITTER(
         titleResource = R.string.twitter_account_name,
@@ -127,7 +132,7 @@ enum class NavigationDrawerDestination (
                 add(BUYPRO)
             if(BuildFlavor.getCurrent().hasDonation)
                 add(DONATE)
-            addAll(listOf(SETTINGS, MASTODON, WEBSITE, SUPPORT, PRIVACY))
+            addAll(listOf(SETTINGS, MARKDOWN_REFERENCE, MASTODON, WEBSITE, SUPPORT, PRIVACY))
         }
     }
 

@@ -434,6 +434,11 @@ fun DetailScreenContent(
                                                 if (changeState.value == DetailViewModel.DetailChangeState.CHANGEUNSAVED)
                                                     saveEntry(false)
                                                 goToDetail(itemId, false, emptyList(), false)
+                                            },
+                                            onOpenTag = { tag ->
+                                                if (changeState.value == DetailViewModel.DetailChangeState.CHANGEUNSAVED)
+                                                    saveEntry(false)
+                                                goToFilteredList(StoredListSettingData(searchCategories = listOf(tag)))
                                             }
                                         )
                                     else

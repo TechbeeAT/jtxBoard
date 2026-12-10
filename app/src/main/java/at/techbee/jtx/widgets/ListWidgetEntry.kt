@@ -46,6 +46,7 @@ import at.techbee.jtx.database.Module
 import at.techbee.jtx.database.Status
 import at.techbee.jtx.database.views.ICal4List
 import at.techbee.jtx.ui.list.CheckboxPosition
+import at.techbee.jtx.ui.reusable.components.obsidianPlainPreview
 
 @Composable
 fun ListEntry(
@@ -205,7 +206,7 @@ fun ListEntry(
                         )
                     if (!obj.description.isNullOrEmpty() && showDescription)
                         Text(
-                            obj.description!!,
+                            obsidianPlainPreview(obj.description!!, obj.summary),
                             maxLines = 2,
                             style = textStyleDescription,
                             modifier = GlanceModifier.fillMaxWidth()

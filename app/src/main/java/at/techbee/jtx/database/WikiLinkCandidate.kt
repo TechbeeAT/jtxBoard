@@ -27,9 +27,11 @@ fun pickWikiLinkMatch(
     currentCollectionId: Long?,
     currentId: Long?
 ): WikiLinkCandidate? = candidates
-    .filter { it.id != currentId && it.summary?.trim().equals(name.trim(), ignoreCase = true) }
+    .filter { it.summary?.trim().equals(name.trim(), ignoreCase = true) }
     .sortedWith(
-        compareByDescending<WikiLinkCandidate> { it.collectionId == currentCollectionId }
+        // the entry itself only if there is no other, e.g. for [[This note#^block]]
+        compareBy<WikiLinkCandidate> { it.id == currentId }
+            .thenByDescending { it.collectionId == currentCollectionId }
             .thenByDescending { it.module != Module.TODO.name }
     )
     .firstOrNull()

@@ -1,0 +1,7 @@
+{
+  "name": "jtx-obsidian-assets",
+  "private": true,
+  "dependencies": {
+    "mermaid": "12.4.1"
+  }
+}

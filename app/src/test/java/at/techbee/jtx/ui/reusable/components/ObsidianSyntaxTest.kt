@@ -89,11 +89,12 @@ class ObsidianSyntaxTest {
     fun `wikilinks are shown as their display text`() {
         assertEquals("Note", replaceWikiLinks("[[Note]]", false))
         assertEquals("Text", replaceWikiLinks("[[Note|Text]]", false))
-        assertEquals("Note#Heading", replaceWikiLinks("[[Note#Heading]]", false))
+        assertEquals("Note > Heading", replaceWikiLinks("[[Note#Heading]]", false))
+        assertEquals("Links > Sub", replaceWikiLinks("[[#Links#Sub]]", false))
         assertEquals("Heading", replaceWikiLinks("[[#Heading]]", false))
         assertEquals("Folder/Note", replaceWikiLinks("[[Folder/Note.md]]", false))
         assertEquals("| Text |", replaceWikiLinks("| [[Note\\|Text]] |", false))
-        assertEquals("see 📎 image.png", replaceWikiLinks("see ![[image.png|300]]", false))
+        assertEquals("see image.png", replaceWikiLinks("see ![[image.png|300]]", false))
     }
 
     @Test
@@ -104,8 +105,9 @@ class ObsidianSyntaxTest {
 
     @Test
     fun `clickable wikilinks point to the name of the note`() {
-        assertEquals("[Text](jtxwiki:My%20note%20%281%29)", replaceWikiLinks("[[Folder/My note (1)#Part|Text]]", true))
-        assertEquals("Heading", replaceWikiLinks("[[#Heading]]", true))
+        assertEquals("[Text](jtxwiki:My%20note%20%281%29#Part)", replaceWikiLinks("[[Folder/My note (1)#Part|Text]]", true))
+        assertEquals("[Heading](jtxwiki:#Heading)", replaceWikiLinks("[[#Heading]]", true))
+        assertEquals(WikiLink("", "^block-1"), wikiLinkFromUri(wikiLinkUri("", "^block-1")))
         assertEquals("My note + more", wikiLinkNameFromUri(wikiLinkUri("My note + more")))
     }
 
@@ -181,7 +183,7 @@ class ObsidianSyntaxTest {
         assertEquals(3, blocks.size)
         val callout = blocks[1] as ObsidianBlock.Callout
         assertEquals(CalloutHeader(CalloutType.QUESTION, "Foldable?", foldable = true, initiallyExpanded = false), callout.header)
-        assertEquals("Yes\n> [!todo] Nested", callout.body)
+        assertEquals("Yes\n> [!todo] Nested", callout.bodyText)
         assertTrue(parseObsidianBlocks(callout.body)[1] is ObsidianBlock.Callout)
     }
 
@@ -200,7 +202,7 @@ class ObsidianSyntaxTest {
     @Test
     fun `preview contains no obsidian syntax`() {
         assertEquals(
-            "> **💡 Title**  \n> see Other\n📎 a.png",
+            "> **Title**  \n> see Other  \na.png",
             obsidianPreviewMarkdown("---\nk: v\n---\n> [!tip] Title\n> see [[Other]]\n![[a.png]]")
         )
     }
@@ -208,7 +210,7 @@ class ObsidianSyntaxTest {
     @Test
     fun `preview hides the content of collapsed callouts`() {
         assertEquals(
-            "> **❓ Folded**  \nafter",
+            "> **Folded**  \nafter",
             obsidianPreviewMarkdown("> [!faq]- Folded\n> hidden\n> > hidden too\nafter")
         )
     }
@@ -216,7 +218,7 @@ class ObsidianSyntaxTest {
     @Test
     fun `preview formats nested callouts`() {
         assertEquals(
-            "> **⚡ Danger**  \n> > **☑️ Nested**  \nafter",
+            "> **Danger**  \n> > **Nested**  \nafter",
             obsidianPreviewMarkdown("> [!danger]\n> > [!todo]- Nested\n> > hidden\nafter")
         )
     }

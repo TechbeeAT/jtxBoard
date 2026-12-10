@@ -11,7 +11,10 @@ package at.techbee.jtx.ui.reusable.components
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.sp
 import com.mikepenz.markdown.m3.markdownTypography
 import com.mikepenz.markdown.model.MarkdownTypography
@@ -25,6 +28,13 @@ private val tabletHeadingSizes = listOf(32, 28, 24, 21, 18, 16)
 
 private fun headingSizes(smallestScreenWidthDp: Int): List<Int> =
     if (smallestScreenWidthDp >= TABLET_MIN_WIDTH_DP) tabletHeadingSizes else phoneHeadingSizes
+
+/** Links in the color of the theme, like in Obsidian. Bold and underlined text stays distinguishable. */
+@Composable
+fun obsidianLinkStyles() = TextLinkStyles(
+    style = SpanStyle(color = MaterialTheme.colorScheme.primary),
+    pressedStyle = SpanStyle(color = MaterialTheme.colorScheme.primary, textDecoration = TextDecoration.Underline)
+)
 
 /**
  * The typography for rendered Markdown. The defaults of the library use the display styles for
@@ -44,6 +54,7 @@ fun deviceMarkdownTypography(): MarkdownTypography {
         )
     }
     return markdownTypography(
+        textLink = obsidianLinkStyles(),
         h1 = headings[0],
         h2 = headings[1],
         h3 = headings[2],
