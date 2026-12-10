@@ -38,6 +38,8 @@ import at.techbee.jtx.database.locals.StoredCategory
 import at.techbee.jtx.database.views.ICal4List
 import at.techbee.jtx.flavored.BillingManager
 import at.techbee.jtx.ui.reusable.components.filterCheckedCheckboxes
+import at.techbee.jtx.ui.reusable.components.obsidianAnnotator
+import at.techbee.jtx.ui.reusable.components.obsidianPreviewMarkdown
 import at.techbee.jtx.ui.reusable.elements.AudioPlaybackElement
 import at.techbee.jtx.ui.theme.jtxCardBorderStrokeWidth
 import at.techbee.jtx.util.UiUtil.ellipsize
@@ -118,7 +120,10 @@ fun ListCardKanban(
                 val filteredContent = if (hideDoneCheckboxes) filterCheckedCheckboxes(descriptionContent) else descriptionContent
 
                 if(markdownEnabled && iCalObject.status != Status.CANCELLED.status)
-                    Markdown(content = filteredContent.ellipsize(100))
+                    Markdown(
+                        content = obsidianPreviewMarkdown(filteredContent).ellipsize(100),
+                        annotator = obsidianAnnotator()
+                    )
                 else
                     Text(
                         text = filteredContent.ellipsize(100),

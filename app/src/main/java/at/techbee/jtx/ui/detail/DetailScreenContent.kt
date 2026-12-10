@@ -94,6 +94,7 @@ import at.techbee.jtx.database.views.ICal4List
 import at.techbee.jtx.flavored.BillingManager
 import at.techbee.jtx.ui.detail.models.DetailsScreenSection
 import at.techbee.jtx.ui.reusable.components.InteractiveMarkdown
+import at.techbee.jtx.ui.reusable.components.ObsidianSource
 import at.techbee.jtx.ui.reusable.elements.ProgressElement
 import at.techbee.jtx.ui.settings.DropdownSettingOption
 import at.techbee.jtx.util.DateTimeUtils
@@ -427,7 +428,13 @@ fun DetailScreenContent(
                                             },
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .padding(8.dp)
+                                                .padding(8.dp),
+                                            source = ObsidianSource(iCalObject.id, iCalObject.collectionId, attachments.toList()),
+                                            onOpenEntry = { itemId ->
+                                                if (changeState.value == DetailViewModel.DetailChangeState.CHANGEUNSAVED)
+                                                    saveEntry(false)
+                                                goToDetail(itemId, false, emptyList(), false)
+                                            }
                                         )
                                     else
                                         Text(

@@ -69,6 +69,8 @@ import at.techbee.jtx.ui.reusable.cards.AttachmentCard
 import at.techbee.jtx.ui.reusable.cards.SubnoteCard
 import at.techbee.jtx.ui.reusable.cards.SubtaskCard
 import at.techbee.jtx.ui.reusable.components.filterCheckedCheckboxes
+import at.techbee.jtx.ui.reusable.components.obsidianAnnotator
+import at.techbee.jtx.ui.reusable.components.obsidianPreviewMarkdown
 import at.techbee.jtx.ui.reusable.elements.AudioPlaybackElement
 import at.techbee.jtx.ui.reusable.elements.DragHandle
 import at.techbee.jtx.ui.reusable.elements.ProgressElement
@@ -155,8 +157,9 @@ fun ListCard(
 
         return if(markdownEnabled && iCalObject.status != Status.CANCELLED.status)
             Markdown(
-                content = filteredContent.ellipsize(300),
+                content = obsidianPreviewMarkdown(filteredContent).ellipsize(300),
                 imageTransformer = Coil3ImageTransformerImpl,
+                annotator = obsidianAnnotator(),
                 modifier = modifier
             )
         else

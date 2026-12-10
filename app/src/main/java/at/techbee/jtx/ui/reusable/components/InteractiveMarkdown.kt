@@ -18,8 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
-import com.mikepenz.markdown.coil3.Coil3ImageTransformerImpl
-import com.mikepenz.markdown.m3.Markdown
 import java.text.Collator
 import java.util.Locale
 
@@ -28,18 +26,22 @@ import java.util.Locale
  *
  * This component renders Markdown content with interactive checkboxes for task lists.
  * When a checkbox is clicked, the underlying Markdown content is updated to reflect
- * the new state (checked/unchecked).
+ * the new state (checked/unchecked). It also supports the Obsidian syntax, see [ObsidianMarkdown].
  *
  * @param content The Markdown content to render
  * @param onContentChange Callback when content changes (e.g., checkbox state changes)
  * @param modifier Modifier for the component
+ * @param source The entry the content belongs to, needed to resolve [[wikilinks]] and embeds
+ * @param onOpenEntry Called when a wikilink to an existing entry is clicked
  */
 @Composable
 fun InteractiveMarkdown(
     content: String,
     onContentChange: (String) -> Unit,
-    modifier: Modifier = Modifier
-) {
+    modifier: Modifier = Modifier,
+    source: ObsidianSource = ObsidianSource(),
+    onOpenEntry: (Long) -> Unit = { }
+) = WikiLinkHandler(source, onOpenEntry) {
     val locale = LocalConfiguration.current.locales[0]
     val segments = remember(content, locale) {
         moveCheckedCheckboxesToBottom(parseMarkdownSegments(content), locale)
@@ -58,10 +60,9 @@ fun InteractiveMarkdown(
             when (segment) {
                 is MarkdownSegment.MarkdownText -> {
                     if (segment.content.isNotBlank()) {
-                        Markdown(
-                            content = segment.content,
-                            imageTransformer = Coil3ImageTransformerImpl,
-                            modifier = Modifier.fillMaxWidth()
+                        ObsidianMarkdown(
+                            markdown = segment.content,
+                            source = source
                         )
                     }
                 }
@@ -118,7 +119,9 @@ fun parseMarkdownSegments(content: String): List<MarkdownSegment> {
         markdownLines.clear()
     }
 
-    content.lines().forEachIndexed { index, line ->
+    // Properties, comments and block identifiers are hidden, but the line numbers stay the same
+    obsidianDisplayLines(content).forEachIndexed { index, line ->
+        if (line == null) return@forEachIndexed
         val match = checkboxLineRegex.matchEntire(line)
         if (match != null) {
             flushMarkdownLines()
@@ -151,7 +154,7 @@ fun moveCheckedCheckboxesToBottom(
 ): List<MarkdownSegment> {
     val collator = Collator.getInstance(locale).apply { strength = Collator.SECONDARY }
     val comparator = compareBy<MarkdownSegment.CheckboxItem> { it.isChecked }
-        .thenComparator { first, second -> collator.compare(first.text, second.text) }
+        .thenComparator { first, second -> collator.compare(inlinePlainText(first.text), inlinePlainText(second.text)) }
     val result = mutableListOf<MarkdownSegment>()
     val run = mutableListOf<MarkdownSegment.CheckboxItem>()
 
@@ -214,7 +217,7 @@ fun InteractiveCheckboxItem(
             modifier = Modifier.padding(end = 8.dp)
         )
         Text(
-            text = text,
+            text = obsidianInlineText(text),
             style = MaterialTheme.typography.bodyMedium.copy(
                 color = MaterialTheme.colorScheme.onSurface
             )
