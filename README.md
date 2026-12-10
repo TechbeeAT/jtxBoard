@@ -71,6 +71,22 @@ The official jtx Board APKs provided on [GitHub Releases](https://github.com/Tec
 
 </details>
 
+### Obsidian Markdown
+
+Descriptions are shown with the [Obsidian](https://obsidian.md/help/syntax) flavor of Markdown, so notes written in Obsidian can be read in jtx Board as well: wikilinks and embeds between entries, callouts, tasks with custom statuses, footnotes, tags, highlights, LaTeX formulas, Mermaid diagrams and more. The properties block at the top of a note is hidden, also in the list previews. Not supported yet: column alignment in tables, collapsing multiple spaces and the faded style of links to notes that do not exist.
+
+A **Markdown reference** in English and German (depending on the app language) is available in the navigation drawer. On the first start it is also added as a note to try things out.
+
+| Reference as a note | List preview | Text formatting |
+| :---: | :---: | :---: |
+| <img src="docs/obsidian/note.png" width="250"> | <img src="docs/obsidian/list-preview.png" width="250"> | <img src="docs/obsidian/text-formatting.png" width="250"> |
+| **Tasks** | **Callouts** | **Formulas** |
+| <img src="docs/obsidian/tasks.png" width="250"> | <img src="docs/obsidian/callouts.png" width="250"> | <img src="docs/obsidian/math.png" width="250"> |
+| **Mermaid diagrams** | **Dark theme** | **German reference** |
+| <img src="docs/obsidian/diagrams.png" width="250"> | <img src="docs/obsidian/diagrams-dark.png" width="250"> | <img src="docs/obsidian/reference-german-dark.png" width="250"> |
+
+Formulas are drawn natively with [latex](https://github.com/huarangmeng/latex) (MIT), diagrams with a bundled copy of [Mermaid](https://mermaid.js.org) (MIT) in a WebView that has no network access, see [app/assets-sources](app/assets-sources/README.md).
+
 ## Troubleshooting
 If you have any trouble with the synchronization, please first check the article [Troubles with the synchronization? See what could go wrong](https://jtx.techbee.at/troubles-with-the-synchronization-see-what-could-go-wrong) before opening an issue.
 
