@@ -212,6 +212,7 @@ fun ObsidianMarkdown(
                     content = block.markdown,
                     imageTransformer = Coil3ImageTransformerImpl,
                     annotator = annotator,
+                    typography = deviceMarkdownTypography(),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -405,6 +406,7 @@ private fun NoteEmbed(link: WikiLink, source: ObsidianSource, embedDepth: Int) {
                 Markdown(
                     content = obsidianPreviewMarkdown(note.content),
                     annotator = obsidianAnnotator(),
+                    typography = deviceMarkdownTypography(),
                     modifier = Modifier.fillMaxWidth()
                 )
         }

@@ -38,6 +38,7 @@ import at.techbee.jtx.database.locals.StoredCategory
 import at.techbee.jtx.database.views.ICal4List
 import at.techbee.jtx.flavored.BillingManager
 import at.techbee.jtx.ui.reusable.components.filterCheckedCheckboxes
+import at.techbee.jtx.ui.reusable.components.deviceMarkdownTypography
 import at.techbee.jtx.ui.reusable.components.obsidianAnnotator
 import at.techbee.jtx.ui.reusable.components.obsidianPreviewMarkdown
 import at.techbee.jtx.ui.reusable.elements.AudioPlaybackElement
@@ -122,7 +123,8 @@ fun ListCardKanban(
                 if(markdownEnabled && iCalObject.status != Status.CANCELLED.status)
                     Markdown(
                         content = obsidianPreviewMarkdown(filteredContent).ellipsize(100),
-                        annotator = obsidianAnnotator()
+                        annotator = obsidianAnnotator(),
+                        typography = deviceMarkdownTypography()
                     )
                 else
                     Text(

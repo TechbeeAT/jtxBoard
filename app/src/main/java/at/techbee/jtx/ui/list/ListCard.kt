@@ -69,6 +69,7 @@ import at.techbee.jtx.ui.reusable.cards.AttachmentCard
 import at.techbee.jtx.ui.reusable.cards.SubnoteCard
 import at.techbee.jtx.ui.reusable.cards.SubtaskCard
 import at.techbee.jtx.ui.reusable.components.filterCheckedCheckboxes
+import at.techbee.jtx.ui.reusable.components.deviceMarkdownTypography
 import at.techbee.jtx.ui.reusable.components.obsidianAnnotator
 import at.techbee.jtx.ui.reusable.components.obsidianPreviewMarkdown
 import at.techbee.jtx.ui.reusable.elements.AudioPlaybackElement
@@ -160,6 +161,7 @@ fun ListCard(
                 content = obsidianPreviewMarkdown(filteredContent).ellipsize(300),
                 imageTransformer = Coil3ImageTransformerImpl,
                 annotator = obsidianAnnotator(),
+                typography = deviceMarkdownTypography(),
                 modifier = modifier
             )
         else
