@@ -21,7 +21,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.preference.PreferenceManager
 import at.techbee.jtx.database.ICalDatabase
 import at.techbee.jtx.database.ICalObject
-import at.techbee.jtx.database.Status
 import at.techbee.jtx.database.properties.Alarm
 import at.techbee.jtx.ui.settings.DropdownSetting
 import at.techbee.jtx.ui.settings.DropdownSettingOption
@@ -86,8 +85,7 @@ class NotificationPublisher : BroadcastReceiver() {
                     val iCalObject = database.getICalObjectByIdSync(icalObjectId)
                     if( iCalObject != null
                         && (database.getAlarmSync(alarmId) != null || alarmId == 0L)   // alarmI is null when it's an implicit alarm
-                        && iCalObject.percent != 100
-                        && iCalObject.status != Status.COMPLETED.status
+                        && !iCalObject.isDoneOrCancelled()
                         && ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
                         && notification != null
                     ) {
@@ -173,8 +171,7 @@ class NotificationPublisher : BroadcastReceiver() {
 
         fun triggerImmediateAlarm(iCalObject: ICalObject, context: Context) {
             if((iCalObject.summary.isNullOrEmpty() && iCalObject.description.isNullOrEmpty())
-                || iCalObject.percent == 100
-                || iCalObject.status == Status.COMPLETED.status
+                || iCalObject.isDoneOrCancelled()
                 )
                 return
 

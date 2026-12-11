@@ -363,7 +363,7 @@ interface ICalDatabaseDao {
     /**
      * Returns a list of (distinct) ICalObjects that have an active alarm
      * (an alarm, that was already triggered but not removed)
-     * The list contains only elements that haven't been completed (status, percent)
+     * The list contains only elements that haven't been completed or cancelled (status, percent)
      * and that still have an alarm in the past (it was not rescheduled)
      */
     @Query("SELECT DISTINCT ical.* " +
@@ -371,7 +371,7 @@ interface ICalDatabaseDao {
             "INNER JOIN $TABLE_NAME_ALARM alarm ON ical.$COLUMN_ID = alarm.$COLUMN_ALARM_ICALOBJECT_ID AND alarm.$COLUMN_ALARM_TRIGGER_TIME < :now " +
             "WHERE $COLUMN_IS_ALARM_NOTIFICATION_ACTIVE = 1 " +
             "AND ($COLUMN_PERCENT IS NULL OR $COLUMN_PERCENT < 100) " +
-            "AND ($COLUMN_STATUS IS NULL OR $COLUMN_STATUS != 'COMPLETED') ")
+            "AND ($COLUMN_STATUS IS NULL OR $COLUMN_STATUS NOT IN ('COMPLETED', 'CANCELLED')) ")
     fun getICalObjectsWithActiveAlarmsInPast(now: Long = System.currentTimeMillis()): List<ICalObject>
 
 
@@ -602,7 +602,7 @@ interface ICalDatabaseDao {
                 "AND $COLUMN_RRULE IS NULL " +
                 "AND $COLUMN_ALARM_TRIGGER_TIME > :minDate " +
                 "AND ($COLUMN_PERCENT IS NULL OR $COLUMN_PERCENT < 100) " +
-                "AND ($COLUMN_STATUS IS NULL OR $COLUMN_STATUS != 'COMPLETED')" +
+                "AND ($COLUMN_STATUS IS NULL OR $COLUMN_STATUS NOT IN ('COMPLETED', 'CANCELLED')) " +
                 "ORDER BY $COLUMN_ALARM_TRIGGER_TIME ASC LIMIT :limit"
     )
     fun getNextAlarms(limit: Int = 10, minDate: Long = System.currentTimeMillis()): List<Alarm>
@@ -639,7 +639,7 @@ interface ICalDatabaseDao {
                 "AND $COLUMN_DUE > :minDate " +
                 "AND $COLUMN_RRULE IS NULL " +
                 "AND ($COLUMN_PERCENT IS NULL OR $COLUMN_PERCENT < 100) " +
-                "AND ($COLUMN_STATUS IS NULL OR $COLUMN_STATUS != 'COMPLETED')" +
+                "AND ($COLUMN_STATUS IS NULL OR $COLUMN_STATUS NOT IN ('COMPLETED', 'CANCELLED')) " +
                 "ORDER BY $COLUMN_DUE ASC LIMIT :limit"
     )
     fun getNextDueEntries(limit: Int, minDate: Long = System.currentTimeMillis()): List<ICalObject>
