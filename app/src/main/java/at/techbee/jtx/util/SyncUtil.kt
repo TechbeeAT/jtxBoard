@@ -253,6 +253,18 @@ enum class SyncApp(
         "4.3.3",
         "https://www.davx5.com/organizations/managed-davx5",
         "https://www.davx5.com/organizations/deployment"
+    ),
+    DAVX5SELECT(
+        "DAVx⁵ Select",
+        R.drawable.logo_davx5,
+        R.string.sync_davx5select_basic_info,
+        "com.davx5.select",
+        "com.davx5.select",
+        "at.bitfire.davdroid",
+        1L,     // DAVx⁵ Select was released long after jtx Board support (DAVx⁵ 4.3.3), every version is compatible
+        "1.0",
+        "https://www.davx5.com/",
+        "https://jtx.techbee.at/sync-with-davx5"
     );
 
     companion object {
