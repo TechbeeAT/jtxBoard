@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "at.techbee.jtx.baselineprofile"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     kotlin {
         jvmToolchain(21) // Or your desired consistent JVM version

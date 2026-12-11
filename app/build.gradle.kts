@@ -39,7 +39,11 @@ kotlin {
 
 android {
     namespace = "at.techbee.jtx"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     defaultConfig {
         applicationId = "at.techbee.jtx"
         minSdk = 24
