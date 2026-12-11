@@ -75,6 +75,8 @@
         <!-- package visiblity – which apps do we need to see? -->
         <package android:name="at.bitfire.davdroid" />
         <package android:name="com.infomaniak.sync" />
+        <package android:name="com.davdroid.managed" />
+        <package android:name="com.davx5.select" />
 
         <!-- necessary for Speech Recognition for Devices > APi 30 -->
         <intent>
