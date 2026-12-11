@@ -160,6 +160,7 @@
     <string name="sync_basic_info">"A jtx Board nem biztosít szinkronizációt az adatok kiszolgálón való tárolásához, de támogatja a szinkronizálást a DAVx⁵-ön keresztül. Ez a módszer lehetővé teszi, hogy bármilyen kompatibilis CalDAV-kiszolgálót használhasson az adatok tárolására, mentésére és szinkronizálására."</string>
     <string name="sync_ksync_basic_info">"A kSync egy DAVx⁵-alapú alkalmazás, amelyet az Infomaniak kifejezetten a saját szolgáltatásaikhoz fejlesztett. Míg a DAVx⁵ bármilyen kompatibilis CalDAV-kiszolgálóval használható, a kSync csak Infomaniak-fiókokat engedélyez a szinkronizáláshoz."</string>
     <string name="sync_manageddavx5_basic_info">"A manedzselt DAVx⁵ a szervezetek számára elérhetővé teszi az alap DAVx⁵-funkcionalitását, olyan vállalati funkciókkal kiegészítve, mint a tömeges telepítés, a vállalati arculat használata vagy az előre bekonfigurálható beállítások."</string>
+    <string name="sync_davx5select_basic_info">"A DAVx⁵ Select a DAVx⁵ egy változata, a DAVx⁵ készítőitől, amely kiválasztott, támogatott szerverekkel szinkronizál. A fiókok beállítása általában a szerverszolgáltató által biztosított QR-kóddal vagy kapcsolati profillal történik."</string>
     <string name="sync_congratulations">"Gratulálunk! :)"</string>
     <string name="sync_sync_app_installed_but_no_collections_found">"A %1$s alkalmazás telepítve van."</string>
     <string name="sync_setup_instructions">"Telepítési útmutató"</string>
