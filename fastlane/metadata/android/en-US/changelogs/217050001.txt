@@ -1,0 +1,6 @@
+- Checklist items in the description are sorted alphabetically, open items first
+- Cancelled tasks no longer trigger reminders or notifications
+- The checkbox is disabled for cancelled tasks
+- Fixed the summary not shown in bold in the detail view for some languages
+- Updated translations
+- Library and stability updates
