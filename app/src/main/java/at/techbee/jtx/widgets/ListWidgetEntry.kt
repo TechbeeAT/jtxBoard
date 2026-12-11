@@ -75,6 +75,8 @@ fun ListEntry(
 
     val imageSize = 18.dp
     val checked = obj.percent == 100 || obj.status == Status.COMPLETED.status
+    // cancelled is a terminal status, the checkbox must not switch it to completed (Glance CheckBox cannot be disabled, so it is hidden)
+    val showCheckbox = obj.module == Module.TODO.name && !obj.isReadOnly && obj.status != Status.CANCELLED.status
 
     Column(modifier = modifier) {
 
@@ -88,7 +90,7 @@ fun ListEntry(
             verticalAlignment = Alignment.CenterVertically
         ) {
 
-            if (obj.module == Module.TODO.name && checkboxPosition == CheckboxPosition.START && !obj.isReadOnly){
+            if (showCheckbox && checkboxPosition == CheckboxPosition.START){
                 CheckBox(
                     checked = checked,
                     onCheckedChange = onCheckedChange(obj.id, checked),
@@ -211,7 +213,7 @@ fun ListEntry(
                 }
             }
 
-            if (obj.module == Module.TODO.name && checkboxPosition == CheckboxPosition.END && !obj.isReadOnly) {
+            if (showCheckbox && checkboxPosition == CheckboxPosition.END) {
                 CheckBox(
                     checked = checked,
                     onCheckedChange = onCheckedChange(obj.id, checked),

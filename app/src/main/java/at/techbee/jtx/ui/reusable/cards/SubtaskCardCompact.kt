@@ -65,7 +65,7 @@ fun SubtaskCardCompact(
             onCheckedChange = {
                 onProgressChanged(subtask.id, if(subtask.percent == 100) 0 else 100)
             },
-            enabled = !subtask.isReadOnly,
+            enabled = !subtask.isReadOnly && subtask.status != Status.CANCELLED.status,
         )
     }
 }

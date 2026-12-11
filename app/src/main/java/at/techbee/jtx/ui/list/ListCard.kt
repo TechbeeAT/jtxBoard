@@ -271,7 +271,7 @@ fun ListCard(
                         if (iCalObject.module == Module.TODO.name && !settingShowProgressMaintasks)
                             Checkbox(
                                 checked = iCalObject.percent == 100 || iCalObject.status == Status.COMPLETED.status,
-                                enabled = !iCalObject.isReadOnly && !(linkProgressToSubtasks && subtasks.isNotEmpty()),
+                                enabled = !iCalObject.isReadOnly && !(linkProgressToSubtasks && subtasks.isNotEmpty()) && iCalObject.status != Status.CANCELLED.status,
                                 onCheckedChange = {
                                     onProgressChanged(
                                         iCalObject.id,

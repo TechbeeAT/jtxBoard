@@ -71,6 +71,9 @@ fun ProgressElement(
         sliderPosition = progress?.let { ((it / sliderIncrement) * sliderIncrement).toFloat() } ?: 0f
     }
 
+    // cancelled is a terminal status, neither the slider nor the checkbox must change it
+    val isCancelled = status == Status.CANCELLED.status
+
     Row(
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically,
@@ -105,7 +108,7 @@ fun ProgressElement(
                     )
                 },
                 modifier = Modifier.weight(1f),
-                enabled = !isReadOnly
+                enabled = !isReadOnly && !isCancelled
             )
             Text(
                 text = String.format("%.0f%%", sliderPosition),
@@ -123,7 +126,7 @@ fun ProgressElement(
                 sliderPosition = if (it) 100f else 0f     // update comes from state change!
                 onProgressChanged(iCalObjectId, if (it) 100 else 0)
             },
-            enabled = !isReadOnly
+            enabled = !isReadOnly && !isCancelled
         )
     }
 }
