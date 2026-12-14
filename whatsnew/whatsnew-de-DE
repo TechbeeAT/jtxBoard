@@ -1,6 +1,8 @@
+- Unterstützung für DAVx⁵ Select hinzugefügt
 - Checklisten in der Beschreibung werden alphabetisch sortiert, offene Einträge zuerst
 - Annullierte Aufgaben lösen keine Erinnerungen oder Benachrichtigungen mehr aus
 - Die Checkbox ist für annullierte Aufgaben deaktiviert
+- Behoben: Managed DAVx⁵ wurde ab Android 11 nicht erkannt
 - Behoben: Zusammenfassung in der Detailansicht bei manchen Sprachen nicht fett
 - Übersetzungen aktualisiert
 - Bibliotheks- und Stabilitätsupdates
