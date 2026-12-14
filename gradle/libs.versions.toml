@@ -49,7 +49,7 @@ volley = "1.2.1"
 ktor = "3.6.2"
 
 # gplay and managed build variants
-android-billing = "9.1.0"
+android-billing = "9.2.1"
 android-review = "2.0.2"
 espressoCore = "3.7.0"
 uiautomator = "2.4.1"
