@@ -9,6 +9,7 @@
 
 - Fixed Managed DAVx⁵ not being detected as installed sync app on Android 11 and later
 - Fixed the summary not being shown in bold in the detail view for non-English text such as Hebrew (#2453)
+- Fixed the text of full screen alarms being unreadable in dark mode
 
 ### Other
 

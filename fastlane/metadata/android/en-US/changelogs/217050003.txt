@@ -1,0 +1,9 @@
+- Added support for DAVx⁵ Select
+- Checklist items in the description are sorted alphabetically, open items first
+- Cancelled tasks no longer trigger reminders or notifications
+- The checkbox is disabled for cancelled tasks
+- Fixed Managed DAVx⁵ not being detected on Android 11+
+- Fixed the summary not shown in bold in the detail view for some languages
+- Fixed unreadable text of full screen alarms in dark mode
+- Updated translations
+- Library and stability updates
