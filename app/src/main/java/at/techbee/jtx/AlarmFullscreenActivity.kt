@@ -9,7 +9,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -98,8 +97,11 @@ class AlarmFullscreenActivity : AppCompatActivity() {
                 dynamicColor = true
             ) {
                 // A surface container using the 'background' color from the theme
-                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background.copy(alpha = 0.4f)) {
-
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background.copy(alpha = 0.4f),
+                    contentColor = MaterialTheme.colorScheme.onBackground
+                ) {
                     val alarm = database.getAlarm(alarmId).observeAsState(initial = null)
                     val iCalObject = database.getICalObject(icalObjectId).observeAsState(initial = null)
 
@@ -129,7 +131,6 @@ class AlarmFullscreenActivity : AppCompatActivity() {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FullscreenAlarmScreen(
     iCalObject: ICalObject,
