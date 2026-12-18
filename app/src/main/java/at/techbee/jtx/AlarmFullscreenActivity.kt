@@ -98,7 +98,13 @@ class AlarmFullscreenActivity : AppCompatActivity() {
                 dynamicColor = true
             ) {
                 // A surface container using the 'background' color from the theme
-                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background.copy(alpha = 0.4f)) {
+                // contentColor must be set explicitly: contentColorFor() can't match the alpha-modified
+                // background against the color scheme and would fall back to the default (black) content color.
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background.copy(alpha = 0.4f),
+                    contentColor = MaterialTheme.colorScheme.onBackground
+                ) {
 
                     val alarm = database.getAlarm(alarmId).observeAsState(initial = null)
                     val iCalObject = database.getICalObject(icalObjectId).observeAsState(initial = null)
