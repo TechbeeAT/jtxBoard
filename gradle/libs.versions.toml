@@ -32,7 +32,7 @@ kotlinxSerializationJson = "1.13.0"
 # see https://github.com/google/ksp/releases for version numbers
 ksp = "2.3.15"
 libphonenumber = "9.0.45"
-mapsCompose = "9.0.1"
+mapsCompose = "10.0.0"
 mikepenz-aboutLibraries = "15.3.0"
 mikepenz-markdown = "0.46.0"
 mockitoCore = "5.25.0"
@@ -49,7 +49,7 @@ volley = "1.2.1"
 ktor = "3.6.2"
 
 # gplay and managed build variants
-android-billing = "9.1.0"
+android-billing = "9.2.1"
 android-review = "2.0.2"
 espressoCore = "3.7.0"
 uiautomator = "2.4.1"
