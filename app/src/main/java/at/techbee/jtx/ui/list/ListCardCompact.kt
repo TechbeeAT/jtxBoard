@@ -64,6 +64,7 @@ import at.techbee.jtx.ui.reusable.elements.DragHandle
 import at.techbee.jtx.ui.theme.jtxCardBorderStrokeWidth
 import at.techbee.jtx.ui.theme.jtxCardCornerShape
 import sh.calvin.reorderable.ReorderableColumn
+import at.techbee.jtx.ui.reusable.components.obsidianPlainPreview
 
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -156,7 +157,7 @@ fun ListCardCompact(
                         )
                     }
 
-                    val summaryDescriptionContent = iCalObject.summary?.trim() ?: iCalObject.description?.trim() ?: ""
+                    val summaryDescriptionContent = iCalObject.summary?.trim() ?: iCalObject.description?.let { obsidianPlainPreview(it) } ?: ""
                     val filteredContent = if (hideDoneCheckboxes) filterCheckedCheckboxes(summaryDescriptionContent) else summaryDescriptionContent
 
                     Text(

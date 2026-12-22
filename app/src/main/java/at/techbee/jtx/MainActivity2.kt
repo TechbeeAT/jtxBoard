@@ -51,6 +51,7 @@ import at.techbee.jtx.database.locals.StoredListSettingData
 import at.techbee.jtx.database.properties.Attachment
 import at.techbee.jtx.flavored.BillingManager
 import at.techbee.jtx.flavored.JtxReviewManager
+import at.techbee.jtx.ui.reference.MarkdownReferenceScreen
 import at.techbee.jtx.ui.GlobalStateHolder
 import at.techbee.jtx.ui.about.AboutScreen
 import at.techbee.jtx.ui.about.AboutViewModel
@@ -536,6 +537,9 @@ fun MainNavHost(
             )
         }
         composable(NavigationDrawerDestination.DONATE.name) { DonateScreen(navController) }
+        composable(NavigationDrawerDestination.MARKDOWN_REFERENCE.name) {
+            MarkdownReferenceScreen(navController)
+        }
         composable(NavigationDrawerDestination.ABOUT.name) {
             val viewModel: AboutViewModel = viewModel()
             AboutScreen(

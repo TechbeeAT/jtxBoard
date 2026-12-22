@@ -44,6 +44,9 @@ import at.techbee.jtx.database.properties.Attachment
 import at.techbee.jtx.database.properties.Category
 import at.techbee.jtx.database.relations.ICal4ListRel
 import at.techbee.jtx.database.views.ICal4List
+import java.io.IOException
+import at.techbee.jtx.ui.reference.markdownReference
+import at.techbee.jtx.ui.reference.markdownReferenceTitle
 import at.techbee.jtx.ui.settings.DropdownSettingOption
 import at.techbee.jtx.ui.settings.SettingsStateHolder
 import at.techbee.jtx.util.DateTimeUtils
@@ -527,9 +530,17 @@ open class ListViewModel(application: Application, val module: Module) : Android
             this.description = context.getString(R.string.list_welcome_entry_todo_description)
         }
 
+        // the Markdown reference as a note that can be tried out and changed
+        val referenceNote = ICalObject.createNote().apply {
+            this.summary = markdownReferenceTitle(context)
+            this.description = try { markdownReference(context) } catch (e: IOException) { null }
+        }
+
         viewModelScope.launch(Dispatchers.IO) {
             databaseDao.insertQuickItem(welcomeJournal, listOf(Category(text = context.getString(R.string.list_welcome_category))), emptyList(), null)
             databaseDao.insertQuickItem(welcomeNote, listOf(Category(text = context.getString(R.string.list_welcome_category))), emptyList(), null)
+            if (referenceNote.description != null)
+                databaseDao.insertQuickItem(referenceNote, listOf(Category(text = context.getString(R.string.list_welcome_category))), emptyList(), null)
             databaseDao.insertQuickItem(welcomeTodo, listOf(Category(text = context.getString(R.string.list_welcome_category))), emptyList(), null)
         }
     }

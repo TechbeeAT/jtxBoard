@@ -35,6 +35,7 @@ libphonenumber = "9.0.45"
 mapsCompose = "10.0.0"
 mikepenz-aboutLibraries = "15.3.0"
 mikepenz-markdown = "0.46.0"
+hrm-latex = "1.8.1"
 mockitoCore = "5.25.0"
 osmdroidAndroid = "6.1.20"
 playServicesLocation = "21.4.0"
@@ -103,6 +104,8 @@ mikepenz-aboutLibraries = { module = "com.mikepenz:aboutlibraries-compose-m3", v
 mikepenz-multiplatform-markdown-renderer-m3 = { module = "com.mikepenz:multiplatform-markdown-renderer-m3", version.ref = "mikepenz-markdown"}
 mikepenz-multiplatform-markdown-renderer-coil3 = { module = "com.mikepenz:multiplatform-markdown-renderer-coil3", version.ref = "mikepenz-markdown"}
 mikepenz-multiplatform-markdown-renderer-code = { module = "com.mikepenz:multiplatform-markdown-renderer-code", version.ref = "mikepenz-markdown" }
+hrm-latex-renderer = { module = "io.github.huarangmeng:latex-renderer", version.ref = "hrm-latex" }
+hrm-latex-fonts-katex = { module = "io.github.huarangmeng:latex-fonts-katex", version.ref = "hrm-latex" }
 mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockitoCore" }
 osmdroid-android = { module = "org.osmdroid:osmdroid-android", version.ref = "osmdroidAndroid" }
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }

@@ -88,7 +88,7 @@ class ListSettings {
     var viewMode: MutableState<ViewMode> = mutableStateOf(ViewMode.LIST)
     var flatView: MutableState<Boolean> = mutableStateOf(false)
     var showOneRecurEntryInFuture: MutableState<Boolean> = mutableStateOf(false)
-    var markdownEnabled: MutableState<Boolean> = mutableStateOf(false)
+    var markdownEnabled: MutableState<Boolean> = mutableStateOf(true)
 
     var topAppBarCollectionId: MutableState<Long> = mutableLongStateOf(0L)   // list view only
     var topAppBarMode: MutableState<ListTopAppBarMode> = mutableStateOf(ListTopAppBarMode.SEARCH)   // list view only
@@ -251,7 +251,7 @@ class ListSettings {
 
             viewMode.value = prefs.getString(PREFS_VIEWMODE, ViewMode.LIST.name)?.let { try { ViewMode.valueOf(it) } catch(_: Exception) { null } } ?: ViewMode.LIST
             flatView.value = prefs.getBoolean(PREFS_FLAT_VIEW, false)
-            markdownEnabled.value = prefs.getBoolean(PREFS_MARKDOWN_ENABLED, false)
+            markdownEnabled.value = prefs.getBoolean(PREFS_MARKDOWN_ENABLED, true)
 
             // Legacy handling
             kanbanColumnsStatus.addAll(prefs.getStringSet(PREFS_KANBAN_COLUMNS_STATUS, emptySet())?.toList()?: emptyList())

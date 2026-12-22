@@ -39,6 +39,7 @@ import at.techbee.jtx.database.properties.Attachment
 import at.techbee.jtx.database.properties.Attendee
 import at.techbee.jtx.database.properties.COLUMN_ALARM_ICALOBJECT_ID
 import at.techbee.jtx.database.properties.COLUMN_ALARM_TRIGGER_TIME
+import at.techbee.jtx.database.properties.COLUMN_ATTACHMENT_FILENAME
 import at.techbee.jtx.database.properties.COLUMN_ATTACHMENT_ICALOBJECT_ID
 import at.techbee.jtx.database.properties.COLUMN_ATTACHMENT_ID
 import at.techbee.jtx.database.properties.COLUMN_ATTACHMENT_URI
@@ -356,6 +357,19 @@ interface ICalDatabaseDao {
 
     @Query("SELECT * FROM $TABLE_NAME_ATTACHMENT WHERE $COLUMN_ATTACHMENT_ICALOBJECT_ID = :iCalObjectId")
     fun getAttachmentsSync(iCalObjectId: Long): List<Attachment>
+
+    /** All entries that can be the target of a [[wikilink]], newest first */
+    @Query("SELECT $COLUMN_ID AS id, $COLUMN_SUMMARY AS summary, $COLUMN_ICALOBJECT_COLLECTIONID AS collectionId, $COLUMN_MODULE AS module " +
+            "FROM $TABLE_NAME_ICALOBJECT " +
+            "WHERE $COLUMN_DELETED = 0 AND $COLUMN_RECURID IS NULL AND $COLUMN_SUMMARY IS NOT NULL " +
+            "ORDER BY $COLUMN_LAST_MODIFIED DESC")
+    fun getWikiLinkCandidates(): List<WikiLinkCandidate>
+
+    /** Used to show ![[file.jpg]] if the entry itself has no attachment with that name */
+    @Query("SELECT * FROM $TABLE_NAME_ATTACHMENT WHERE $COLUMN_ATTACHMENT_FILENAME = :filename COLLATE NOCASE " +
+            "AND $COLUMN_ATTACHMENT_ICALOBJECT_ID IN (SELECT $COLUMN_ID FROM $TABLE_NAME_ICALOBJECT WHERE $COLUMN_DELETED = 0) " +
+            "ORDER BY $COLUMN_ATTACHMENT_ID DESC LIMIT 1")
+    fun getAttachmentByFilename(filename: String): Attachment?
 
     @Query("SELECT * FROM $TABLE_NAME_ALARM WHERE $COLUMN_ALARM_ICALOBJECT_ID = :iCalObjectId")
     fun getAlarmsSync(iCalObjectId: Long): List<Alarm>

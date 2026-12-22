@@ -22,6 +22,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +42,10 @@ import at.techbee.jtx.database.locals.StoredCategory
 import at.techbee.jtx.database.views.ICal4List
 import at.techbee.jtx.flavored.BillingManager
 import at.techbee.jtx.ui.reusable.components.filterCheckedCheckboxes
+import at.techbee.jtx.ui.reusable.components.deviceMarkdownTypography
+import at.techbee.jtx.ui.reusable.components.obsidianAnnotator
+import at.techbee.jtx.ui.reusable.components.obsidianPlainPreview
+import at.techbee.jtx.ui.reusable.components.obsidianPreviewMarkdown
 import at.techbee.jtx.ui.reusable.elements.AudioPlaybackElement
 import at.techbee.jtx.ui.theme.jtxCardBorderStrokeWidth
 import at.techbee.jtx.util.UiUtil.ellipsize
@@ -149,14 +154,16 @@ fun ListCardGrid(
 
                 if(markdownEnabled && iCalObject.status != Status.CANCELLED.status)
                     Markdown(
-                        content = filteredContent.ellipsize(150),
+                        content = remember(filteredContent, iCalObject.summary) { obsidianPreviewMarkdown(filteredContent, iCalObject.summary, 150) },
+                        annotator = obsidianAnnotator(),
+                        typography = deviceMarkdownTypography(),
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(end = 8.dp)
                     )
                 else
                     Text(
-                        text = filteredContent.ellipsize(150),
+                        text = remember(filteredContent, iCalObject.summary) { obsidianPlainPreview(filteredContent, iCalObject.summary, 150) }.ellipsize(150),
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                         textDecoration = if (iCalObject.status == Status.CANCELLED.status) TextDecoration.LineThrough else null,

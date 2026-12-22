@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:">
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  #diagram { display: flex; justify-content: center; }
+  #diagram svg { max-width: 100%; height: auto; }
+  /* nodes that link to a note, like in Obsidian */
+  .internal-link .nodeLabel, .internal-link .nodeLabel p { text-decoration: underline; }
+</style>
+<script src="mermaid.min.js"></script>
+</head>
+<body>
+<div id="diagram"></div>
+<script>
+  // Called by the app with the diagram as a JSON string, the diagram is never part of the page source
+  async function renderDiagram(code, dark) {
+    const target = document.getElementById('diagram');
+    try {
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: dark ? 'dark' : 'default',
+        themeVariables: { background: 'transparent' }
+      });
+      const result = await mermaid.render('jtx-diagram', code);
+      target.innerHTML = result.svg;
+      // never larger than drawn by Mermaid, smaller if the screen is too narrow
+      const svg = target.querySelector('svg');
+      const box = svg && svg.viewBox && svg.viewBox.baseVal;
+      if (box && box.width > 0) {
+        svg.style.maxWidth = Math.ceil(box.width) + 'px';
+        svg.setAttribute('width', '100%');
+        svg.removeAttribute('height');
+      }
+      reportHeight();
+    } catch (e) {
+      JtxMermaid.onError(String(e && e.message ? e.message : e));
+    }
+  }
+
+  function reportHeight() {
+    const height = Math.ceil(document.getElementById('diagram').getBoundingClientRect().height);
+    JtxMermaid.onHeight(String(height));
+  }
+
+  // Called by the app for a tap at the given position in CSS pixels
+  function tapAt(x, y) {
+    const element = document.elementFromPoint(x, y);
+    const link = element && element.closest('.internal-link');    if (link) JtxMermaid.onLink((link.textContent || '').trim());
+  }
+
+  window.addEventListener('resize', reportHeight);
+</script>
+</body>
+</html>
