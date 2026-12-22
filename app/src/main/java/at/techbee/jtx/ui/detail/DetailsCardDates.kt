@@ -77,28 +77,31 @@ fun DetailsCardDates(
                     timezone = dtstartTimezone,
                     isEditMode = isEditMode,
                     onDateTimeChanged = { datetime, timezone ->
-                        if((due ?: Long.MAX_VALUE) <= (datetime ?: Long.MIN_VALUE)) {
-                            Toast.makeText(context, validationErrorToastText, Toast.LENGTH_LONG).show()
-                        } else {
-                            dtstart = datetime
-                            dtstartTimezone = timezone
-                            onDtstartChanged(datetime, timezone)
+                        dtstart = datetime
+                        dtstartTimezone = timezone
+                        onDtstartChanged(datetime, timezone)
 
-                            if(datetime == null)
-                                return@HorizontalDateCard
+                        if(datetime == null)
+                            return@HorizontalDateCard
 
-                            due?.let {
-                                val dueZoned = ZonedDateTime.ofInstant(Instant.ofEpochMilli(it), DateTimeUtils.requireTzId(dueTimezone))
-                                if((dueTimezone == TZ_ALLDAY && dtstartTimezone != TZ_ALLDAY)) {
-                                    due = dueZoned.withHour(0).withMinute(0).withZoneSameLocal(DateTimeUtils.requireTzId(timezone)).toInstant().toEpochMilli()
-                                    dueTimezone = timezone
-                                    onDueChanged(due, dueTimezone)
-                                } else if (dueTimezone != TZ_ALLDAY && dtstartTimezone == TZ_ALLDAY) {
-                                    due = dueZoned.withHour(0).withMinute(0).withZoneSameLocal(DateTimeUtils.requireTzId(timezone)).toInstant().toEpochMilli()
-                                    dueTimezone = TZ_ALLDAY
-                                    onDueChanged(due, dueTimezone)
-                                }
+                        due?.let {
+                            val dueZoned = ZonedDateTime.ofInstant(Instant.ofEpochMilli(it), DateTimeUtils.requireTzId(dueTimezone))
+                            if((dueTimezone == TZ_ALLDAY && dtstartTimezone != TZ_ALLDAY)) {
+                                due = dueZoned.withHour(0).withMinute(0).withZoneSameLocal(DateTimeUtils.requireTzId(timezone)).toInstant().toEpochMilli()
+                                dueTimezone = timezone
+                                onDueChanged(due, dueTimezone)
+                            } else if (dueTimezone != TZ_ALLDAY && dtstartTimezone == TZ_ALLDAY) {
+                                due = dueZoned.withHour(0).withMinute(0).withZoneSameLocal(DateTimeUtils.requireTzId(timezone)).toInstant().toEpochMilli()
+                                dueTimezone = TZ_ALLDAY
+                                onDueChanged(due, dueTimezone)
                             }
+                        }
+
+                        // a start date on or after the due date moves the due date along
+                        if((due ?: Long.MAX_VALUE) <= datetime) {
+                            due = datetime
+                            dueTimezone = timezone
+                            onDueChanged(due, dueTimezone)
                         }
                     },
                     pickerMaxDate = due?.let { Instant.ofEpochMilli(it).atZone(DateTimeUtils.requireTzId(dueTimezone)) },
@@ -119,7 +122,7 @@ fun DetailsCardDates(
                     timezone = dueTimezone,
                     isEditMode = isEditMode,
                     onDateTimeChanged = { datetime, timezone ->
-                        if((datetime ?: Long.MAX_VALUE) <= (dtstart ?: Long.MIN_VALUE)) {
+                        if((datetime ?: Long.MAX_VALUE) < (dtstart ?: Long.MIN_VALUE)) {
                             Toast.makeText(
                                 context,
                                 validationErrorToastText,
