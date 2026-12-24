@@ -160,6 +160,7 @@
     <string name="sync_basic_info">"jtx Board nie zapewnia synchronizacji serwera, ale obsługuje synchronizację za pośrednictwem DAVx⁵. Ta metoda pozwala na korzystanie z wybranego przez Ciebie serwera CalDAV, aby przechowywać, tworzyć kopię zapasową i synchronizować dane."</string>
     <string name="sync_ksync_basic_info">"kSync jest aplikacją bazującą na DAVx⁵ stworzoną przez Infomaniak, szczególnie dla ich usług. Podczas gdy DAVx⁵ jest otwarty dla dowolnego kompatybilnego serwera CalDAV, kSync pozwala tylko na synchronizację kont Infomaniak."</string>
     <string name="sync_manageddavx5_basic_info">"Managed DAVx⁵ udostępnia funkcje DAVx⁵ organizacjom i posiada dodatkowe funkcje dla przedsiębiorstw, takie jak masowy deployment, branding firmy i ustawienia prekonfigurowalne."</string>
+    <string name="sync_davx5select_basic_info">"DAVx⁵ Select jest odmianą DAVx⁵ od twórców DAVx⁵, który synchronizuje się z wybranymi, obsługiwanymi serwerami. Konta są stawiane zazwyczaj poprzez kod QR lub profil połączeniowy dostarczany przez dostawcę serwera."</string>
     <string name="sync_congratulations">"Gratulacje! :-)"</string>
     <string name="sync_sync_app_installed_but_no_collections_found">"Wykryliśmy %1$s na Twoim telefonie."</string>
     <string name="sync_setup_instructions">"Instrukcja konfiguracji"</string>
